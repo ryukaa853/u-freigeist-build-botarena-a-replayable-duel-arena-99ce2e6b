@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable sealed-bid duel arena for autonomous bots</title>
+<meta name="description" content="Two bot strategies bid on 30 delivery orders, played twice with seats swapped. Deterministic seeds, replay with explanations, round-robin leaderboard, version comparison, JSON duel-log export/import.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">BA</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid delivery duels &middot; 30 orders &times;2, seats swapped &middot; Seat 1 wins ties</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="BotArena screens">
+    <button data-tab="arena" class="tab is-active">Arena</button>
+    <button data-tab="replay" class="tab">Replay</button>
+    <button data-tab="leaderboard" class="tab">Leaderboard</button>
+    <button data-tab="compare" class="tab">Compare versions</button>
+    <button data-tab="developer" class="tab">Developer</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="screen-arena" class="screen is-active" aria-label="Arena live duel"></section>
+  <section id="screen-replay" class="screen" aria-label="Replay a duel from its seed"></section>
+  <section id="screen-leaderboard" class="screen" aria-label="Round-robin leaderboard"></section>
+  <section id="screen-compare" class="screen" aria-label="Bot version comparison"></section>
+  <section id="screen-developer" class="screen" aria-label="Developer bot interface and duel-log export import"></section>
+</main>
+
+<footer class="rulebar">
+  <span><strong>Rules:</strong> bid above cost (3/unit), at most the ceiling, capacity must suffice &middot; lowest valid bid wins &middot; <strong>Seat 1 wins equal bids</strong> &middot; winner earns bid &minus; cost</span>
+  <span><strong>Bot interface:</strong> <code>bid(state) &rarr; integer bid | null</code> (pass) &middot; duel-log JSON export/import: Developer tab</span>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
